@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Is Your Husband | Empire Vault</title>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+        :root { --gold: #ffcc00; --dark: #050505; }
+        body { background: var(--dark); color: #d1d1d1; font-family: 'Georgia', serif; line-height: 1.8; padding: 20px; margin: 0; }
+        .container { max-width: 700px; margin: auto; padding-top: 20px; }
+        
+        /* Nav & Headers */
+        .nav-back { margin-bottom: 20px; }
+        .nav-back a { color: var(--gold); text-decoration: none; font-size: 14px; border-bottom: 1px solid var(--gold); }
+        h1 { color: var(--gold); font-family: sans-serif; font-size: 28px; margin-bottom: 10px; line-height: 1.2; }
+        
+        /* Stats Bar */
+        .stats-bar { display: flex; gap: 12px; margin-bottom: 25px; align-items: center; flex-wrap: wrap; }
+        .like-btn, .share-trigger {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .like-btn.liked { background: var(--gold); color: #000; }
+        .view-count { color: #666; font-size: 13px; font-family: sans-serif; margin-right: auto; }
+
+        /* Story Image */
+        .story-img-holder {
+            width: 100%; margin-bottom: 30px; border-radius: 15px; overflow: hidden;
+            border: 1px solid #222; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .story-img-holder img { width: 100%; height: auto; display: block; opacity: 0.9; }
+
+        p { font-size: 19px; margin-bottom: 25px; text-align: justify; }
+
+        /* THE LOCK BOX */
+        #paywall { 
+            background: #111; padding: 30px; text-align: center; 
+            border: 2px dashed var(--gold); border-radius: 15px; margin-top: 30px; 
+        }
+        .btn-pay { 
+            background: var(--gold); color: #000; padding: 18px 30px; border-radius: 40px; 
+            font-weight: 900; cursor: pointer; border: none; font-size: 16px; 
+            margin-top: 20px; width: 100%; max-width: 300px; transition: 0.3s;
+        }
+        
+        /* THE HIDDEN STORY */
+        #vip-content { display: none; border-top: 3px solid var(--gold); padding-top: 30px; margin-top: 30px; }
+        .vip-badge { color: var(--gold); font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+
+        /* SHARE MENU STYLES */
+        .share-overlay {
+            position: fixed; bottom: -100%; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2000; transition: 0.4s;
+            display: flex; align-items: flex-end;
+        }
+        .share-overlay.active { bottom: 0; }
+        .share-menu {
+            background: #111; width: 100%; padding: 30px 20px;
+            border-top: 3px solid var(--gold); border-radius: 25px 25px 0 0;
+            text-align: center; box-sizing: border-box;
+        }
+        .share-options { display: flex; justify-content: space-around; margin-top: 25px; flex-wrap: wrap; gap: 15px; }
+        .share-item { text-decoration: none; color: white; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 75px; }
+        .share-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; }
+        
+        .wa { background: #25d366; } .tg { background: #0088cc; }
+        .fb { background: #1877f2; } .sc { background: #fffc00; color: black !important; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-back"><a href="index.html">← Back to Library</a></div>
+        <h1>Who Is Your Husband?</h1>
+        
+        <div class="stats-bar">
+            <button id="likeBtn" class="like-btn" onclick="handleLike()">❤️ <span id="like-count">156</span></button>
+            <span class="view-count">👁️ <span id="view-count">1.8k</span> reads</span>
+            <button class="share-trigger" onclick="toggleShare()">🔗 Share</button>
+        </div>
+
+        <div class="story-img-holder">
+            <img src="https://images.pexels.com/photos/935944/pexels-photo-935944.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Mysterious Suitcase">
+        </div>
+
+        <p>Nana Ama had been married to Kofi for seven years. To the people of East Legon, they were the perfect couple. Kofi was a wealthy businessman who showered her with gold, drove the latest cars, and never missed a Sunday church service.</p>
+
+        <p>But one rainy Tuesday, while Kofi was away in Dubai for "business," Nana Ama found a small silver key hidden inside the lining of his old suitcase. It led to a locked drawer in his private office—a room she was forbidden to enter.</p>
+
+        <p>When the drawer clicked open, Nana Ama didn't find money or business contracts. She found three different Ghanaian passports. All had Kofi’s face, but every single one had a different name. And at the bottom of the drawer lay a wedding photo dated only two years ago... showing Kofi standing at a beach in Takoradi, smiling next to a woman Nana Ama had never seen in her life.</p>
+
+        <div id="paywall">
+            <h2 style="color: var(--gold);">🔒 Unlock the Dark Secret</h2>
+            <p>Nana Ama's perfect life is a lie. Who is the man sleeping next to her every night? Is she in danger? Unlock the full investigation to find out the truth.</p>
+            <button class="btn-pay" onclick="payWithPaystack()">UNLOCK FULL STORY (GHS 10)</button>
+        </div>
+
+        <div id="vip-content">
+            <p class="vip-badge">✨ Empire Vault: Chapter Unlocked</p>
+            <p>Nana Ama grabbed her phone to call her brother, but before she could dial, the front door creaked open. It was Kofi. He wasn't in Dubai. He stood in the doorway, drenched in rain, holding the same silver key she had just used. "I told you never to open that drawer, Ama," he whispered, his voice colder than the storm outside.</p>
+            
+            <p>Kofi didn't move. He just stared at the open drawer. "That woman in the photo... she was the first one who couldn't keep her nose out of my business." Nana Ama's heart stopped. She realized the three passports weren't for business—they were for escaping three different lives he had destroyed.</p>
+            
+            <p>Before she could run, he closed the distance. But Nana Ama was faster than he thought. She hadn't just found the key; she had found the small pistol he kept under the desk. "Get back, Kofi. Or whatever your name is today."</p>
+            
+            <p>The perfect marriage in East Legon ended that night with a single phone call to the police. Nana Ama kept the gold, but she never looked for another husband again.</p>
+            
+            <p><b>THE END.</b></p>
+            
+            <p style="text-align: center; color: #444; font-size: 14px; margin-top: 60px;">
+                STORY BY <b>FRANCIS OPOKU</b> <br> &copy; 2026 Empire Vault
+            </p>
+        </div>
+    </div>
+
+    <div class="share-overlay" id="shareOverlay" onclick="toggleShare()">
+        <div class="share-menu" onclick="event.stopPropagation()">
+            <h3 style="color:var(--gold); margin:0;">Expose the Secret</h3>
+            <div class="share-options">
+                <a href="#" id="share-wa" target="_blank" class="share-item"><div class="share-icon wa">💬</div>WhatsApp</a>
+                <a href="#" id="share-tg" target="_blank" class="share-item"><div class="share-icon tg">✈️</div>Telegram</a>
+                <a href="#" id="share-fb" target="_blank" class="share-item"><div class="share-icon fb">f</div>Facebook</a>
+                <a href="#" id="share-sc" target="_blank" class="share-item"><div class="share-icon sc">👻</div>Snapchat</a>
+            </div>
+            <button onclick="toggleShare()" style="margin-top:25px; background:none; border:1px solid #333; color:#777; padding:10px 25px; border-radius:20px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, updateDoc, increment, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1vHNW-02fZ0UTjRBOOe82bXmYcKVHaKQ",
+            authDomain: "empire-vault-f673e.firebaseapp.com",
+            projectId: "empire-vault-f673e",
+            storageBucket: "empire-vault-f673e.firebasestorage.app",
+            messagingSenderId: "226164902319",
+            appId: "1:226164902319:web:1800d3cfdf97337545075a"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storyID = 'story5';
+
+        // Share Toggle Logic
+        window.toggleShare = function() {
+            document.getElementById('shareOverlay').classList.toggle('active');
+        }
+
+        const sTitle = encodeURIComponent("You won't believe what happened in 'Who Is Your Husband?' on Empire Vault!");
+        const sUrl = encodeURIComponent(window.location.href);
+
+        document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${sTitle}%20${sUrl}`;
+        document.getElementById('share-tg').href = `https://t.me/share/url?url=${sUrl}&text=${sTitle}`;
+        document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${sUrl}`;
+        document.getElementById('share-sc').href = `https://www.snapchat.com/scan?attachmentUrl=${sUrl}`;
+
+        window.addEventListener('load', async () => {
+            if (localStorage.getItem(storyID + '_unlocked') === 'true') {
+                document.getElementById('paywall').style.display = 'none';
+                document.getElementById('vip-content').style.display = 'block';
+            }
+
+            const docRef = doc(db, "statistics", storyID);
+            try { await updateDoc(docRef, { views: increment(1) }); } 
+            catch (e) { await setDoc(docRef, { likes: 156, views: 1801 }, { merge: true }); }
+
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                document.getElementById('like-count').innerText = data.likes || 156;
+                let v = data.views || 1800;
+                document.getElementById('view-count').innerText = v >= 1000 ? (v/1000).toFixed(1) + 'k' : v;
+            }
+
+            if(localStorage.getItem(storyID + '_liked')) {
+                document.getElementById('likeBtn').classList.add('liked');
+            }
+        });
+
+        window.handleLike = async function() {
+            if(!localStorage.getItem(storyID + '_liked')) {
+                const docRef = doc(db, "statistics", storyID);
+                try {
+                    await updateDoc(docRef, { likes: increment(1) });
+                    document.getElementById('like-count').innerText = parseInt(document.getElementById('like-count').innerText) + 1;
+                    localStorage.setItem(storyID + '_liked', 'true');
+                    document.getElementById('likeBtn').classList.add('liked');
+                } catch (e) { console.error(e); }
+            }
+        };
+
+        window.payWithPaystack = function() {
+            let handler = PaystackPop.setup({
+                key: 'pk_live_70d2de807bfbc66c6d3b4f63f56452b680072303', 
+                email: 'akwasipoku521@gmail.com',
+                amount: 1000, 
+                currency: 'GHS',
+                ref: 'ST5-' + Math.floor((Math.random() * 1000000000) + 1),
+                callback: function(response) {
+                    document.getElementById('paywall').style.display = 'none';
+                    document.getElementById('vip-content').style.display = 'block';
+                    localStorage.setItem(storyID + '_unlocked', 'true');
+                    window.scrollTo({ top: document.getElementById('vip-content').offsetTop, behavior: 'smooth' });
+                }
+            });
+            handler.openIframe();
+        };
+    </script>
+</body>
+</html>

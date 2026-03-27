@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The WhatsApp Ghost | Empire Vault</title>
+    <style>
+        :root { --gold: #ffcc00; --dark: #050505; --wa-green: #25d366; }
+        body { background: var(--dark); color: #d1d1d1; font-family: 'Georgia', serif; line-height: 1.8; padding: 20px; margin: 0; }
+        .container { max-width: 700px; margin: auto; padding-top: 20px; }
+        
+        .nav-back { margin-bottom: 20px; }
+        .nav-back a { color: var(--gold); text-decoration: none; font-size: 14px; border-bottom: 1px solid var(--gold); }
+        
+        .free-badge { 
+            background: var(--wa-green); color: #fff; padding: 4px 12px; border-radius: 20px; 
+            font-size: 11px; font-weight: bold; text-transform: uppercase; display: inline-block; margin-bottom: 10px;
+        }
+        h1 { color: var(--gold); font-family: sans-serif; font-size: 32px; margin: 0 0 10px 0; line-height: 1.2; }
+        .author-tag { color: #888; font-size: 13px; margin-bottom: 20px; font-style: italic; }
+
+        /* Stats Bar */
+        .stats-bar { display: flex; gap: 12px; margin-bottom: 25px; align-items: center; flex-wrap: wrap; }
+        .like-btn, .share-trigger {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .like-btn.liked { background: var(--gold); color: #000; }
+        .view-count { color: #666; font-size: 13px; font-family: sans-serif; margin-right: auto; }
+
+        .story-img-holder {
+            width: 100%; margin-bottom: 30px; border-radius: 15px; overflow: hidden;
+            border: 1px solid #222; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .story-img-holder img { width: 100%; height: auto; display: block; opacity: 0.8; }
+
+        p { font-size: 19px; margin-bottom: 25px; text-align: justify; }
+        .highlight { color: var(--wa-green); font-weight: bold; }
+
+        .promo-box {
+            background: #111; padding: 30px; border-radius: 15px; border: 1px solid var(--gold); 
+            text-align: center; margin-top: 50px;
+        }
+        .btn-more {
+            display: inline-block; background: var(--gold); color: #000; padding: 12px 25px; 
+            border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 15px; transition: 0.3s;
+        }
+
+        /* SHARE MENU STYLES */
+        .share-overlay {
+            position: fixed; bottom: -100%; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2000; transition: 0.4s;
+            display: flex; align-items: flex-end;
+        }
+        .share-overlay.active { bottom: 0; }
+        .share-menu {
+            background: #111; width: 100%; padding: 30px 20px;
+            border-top: 3px solid var(--gold); border-radius: 25px 25px 0 0;
+            text-align: center; box-sizing: border-box;
+        }
+        .share-options { display: flex; justify-content: space-around; margin-top: 25px; flex-wrap: wrap; gap: 15px; }
+        .share-item { text-decoration: none; color: white; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 75px; }
+        .share-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; }
+        
+        .wa { background: #25d366; } .tg { background: #0088cc; }
+        .fb { background: #1877f2; } .sc { background: #fffc00; color: black !important; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 26px; }
+            p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-back"><a href="index.html">← Back to Library</a></div>
+        
+        <div class="free-badge">Viral Mystery</div>
+        <h1>The WhatsApp Ghost</h1>
+        <div class="author-tag">By Glory Empire Productions</div>
+
+        <div class="stats-bar">
+            <button id="likeBtn" class="like-btn" onclick="handleLike()">❤️ <span id="like-count">0</span></button>
+            <span class="view-count">👁️ <span id="view-count">0</span> reads</span>
+            <button class="share-trigger" onclick="toggleShare()">🔗 Share</button>
+        </div>
+
+        <div class="story-img-holder">
+            <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80" alt="Dark Smartphone Screen">
+        </div>
+        
+        <p>The group chat "Kejetia Boys" had been silent for exactly one year. It was the anniversary of the night <span class="highlight">Yaw</span> died in that tragic motor accident on the Accra-Kumasi road. His phone had never been recovered from the wreckage.</p>
+
+        <p>At exactly 11:11 PM, every member of the group chat felt their phone vibrate. <span class="highlight">"Yaw added himself to the conversation,"</span> the system notification read. Then, a message appeared from his number: *"Is anyone awake? It's cold out here."*</p>
+
+        <p>The boys thought it was a sick prank. "Who is using Yaw's SIM?" Kwesi typed, his hands shaking. But then Yaw sent a photo. It was a live shot of the street outside Kwesi's house, taken from the darkness of the bushes. The caption read: *"I'm right outside, Kwesi. Open the gate."*</p>
+
+        <p>Kwesi looked through his window. The street was empty. But then he got a private message. It was a <span class="highlight">Live Location</span> pin. He watched the green dot on the map move slowly, crossing his driveway, moving through his front door, and heading straight for his bedroom.</p>
+
+        <p>He turned around, but the room was empty. His phone pinged again. A new message in the group chat: *"I'm in the room with you, Kwesi. Why can't you see me?"* Suddenly, the typing bubble appeared for Yaw's name... and it stayed there for five long minutes. </p>
+
+        <p>One by one, the other boys started receiving location pins. Each pin led to a different spot where they had "betrayed" Yaw in the past—the money they owed him, the girl they lied about, the secrets they thought died with him. The WhatsApp Ghost wasn't just back; he was collecting debts.</p>
+
+        <p>The final message sent to the group was a photo of a digital clock hitting 12:00. *"Time's up,"* it said. The next morning, the police found four empty houses. All the phones were left behind, and every single one of them had a single unsent message in the text box: *"I am the next location."*</p>
+
+        <p><b>THE END.</b></p>
+
+        <div class="promo-box">
+            <h3>Did that chill your blood?</h3>
+            <p>The Empire Vault has even darker secrets. If you like horror, our VIP "Midnight Series" is waiting for you.</p>
+            <a href="index.html" class="btn-more">Return to Vault</a>
+        </div>
+
+        <p style="text-align: center; color: #444; font-size: 14px; margin-top: 60px;">
+            STORY BY <b>FRANCIS OPOKU</b> <br> &copy; 2026 Empire Vault
+        </p>
+    </div>
+
+    <div class="share-overlay" id="shareOverlay" onclick="toggleShare()">
+        <div class="share-menu" onclick="event.stopPropagation()">
+            <h3 style="color:var(--gold); margin:0;">Tag a Friend</h3>
+            <div class="share-options">
+                <a href="#" id="share-wa" target="_blank" class="share-item"><div class="share-icon wa">💬</div>WhatsApp</a>
+                <a href="#" id="share-tg" target="_blank" class="share-item"><div class="share-icon tg">✈️</div>Telegram</a>
+                <a href="#" id="share-fb" target="_blank" class="share-item"><div class="share-icon fb">f</div>Facebook</a>
+                <a href="#" id="share-sc" target="_blank" class="share-item"><div class="share-icon sc">👻</div>Snapchat</a>
+            </div>
+            <button onclick="toggleShare()" style="margin-top:25px; background:none; border:1px solid #333; color:#777; padding:10px 25px; border-radius:20px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, updateDoc, increment, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1vHNW-02fZ0UTjRBOOe82bXmYcKVHaKQ",
+            authDomain: "empire-vault-f673e.firebaseapp.com",
+            projectId: "empire-vault-f673e",
+            storageBucket: "empire-vault-f673e.firebasestorage.app",
+            messagingSenderId: "226164902319",
+            appId: "1:226164902319:web:1800d3cfdf97337545075a"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storyID = 'story7';
+
+        // Share Toggle Logic
+        window.toggleShare = function() {
+            document.getElementById('shareOverlay').classList.toggle('active');
+        }
+
+        const sTitle = encodeURIComponent("Yaw just sent a message to the group chat... from beyond. Check 'The WhatsApp Ghost' on Empire Vault.");
+        const sUrl = encodeURIComponent(window.location.href);
+
+        document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${sTitle}%20${sUrl}`;
+        document.getElementById('share-tg').href = `https://t.me/share/url?url=${sUrl}&text=${sTitle}`;
+        document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${sUrl}`;
+        document.getElementById('share-sc').href = `https://www.snapchat.com/scan?attachmentUrl=${sUrl}`;
+
+        window.addEventListener('load', async () => {
+            const docRef = doc(db, "statistics", storyID);
+            try { await updateDoc(docRef, { views: increment(1) }); } 
+            catch (e) { await setDoc(docRef, { likes: 0, views: 1 }, { merge: true }); }
+
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                document.getElementById('like-count').innerText = data.likes || 0;
+                let v = data.views || 0;
+                document.getElementById('view-count').innerText = v >= 1000 ? (v/1000).toFixed(1) + 'k' : v;
+            }
+
+            if(localStorage.getItem(storyID + '_liked')) {
+                document.getElementById('likeBtn').classList.add('liked');
+            }
+        });
+
+        window.handleLike = async function() {
+            if(!localStorage.getItem(storyID + '_liked')) {
+                const docRef = doc(db, "statistics", storyID);
+                try {
+                    await updateDoc(docRef, { likes: increment(1) });
+                    document.getElementById('like-count').innerText = parseInt(document.getElementById('like-count').innerText) + 1;
+                    localStorage.setItem(storyID + '_liked', 'true');
+                    document.getElementById('likeBtn').classList.add('liked');
+                } catch (e) { console.error(e); }
+            }
+        };
+    </script>
+</body>
+</html>

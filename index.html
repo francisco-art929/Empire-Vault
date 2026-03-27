@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empire Vault | Francis Opoku</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffcc00; --dark: #050505; --glass: rgba(255, 255, 255, 0.05); }
+        
+        body { margin: 0; background-color: var(--dark); color: #e0e0e0; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        /* HERO SECTION */
+        header {
+            height: 60vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), var(--dark)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            width: 90%;
+            max-width: 800px;
+        }
+
+        header h1 { font-size: 42px; font-weight: 900; margin: 0; color: white; text-transform: uppercase; letter-spacing: 4px; }
+        header p { font-family: 'Crimson Text', serif; font-style: italic; font-size: 20px; color: var(--gold); margin-top: 10px; }
+
+        /* SEARCH BAR */
+        .search-box { margin-top: 25px; width: 100%; max-width: 500px; position: relative; margin-left: auto; margin-right: auto; }
+        .search-box input {
+            width: 100%; padding: 12px 20px; border-radius: 30px; border: 1px solid #444;
+            background: rgba(255,255,255,0.1); color: white; font-size: 16px; outline: none; transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .search-box input:focus { border-color: var(--gold); box-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+
+        /* STORY GRID */
+        .section-title { text-align: center; margin: 50px 0 20px; font-size: 20px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+            padding: 0 40px 60px; 
+            max-width: 1400px; 
+            margin: auto; 
+        }
+        
+        .card { 
+            background: #111; border-radius: 15px; overflow: hidden; border: 1px solid #222; 
+            transition: 0.4s; cursor: pointer; position: relative; height: 380px;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(255, 204, 0, 0.2); }
+        .card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transition: 0.5s; }
+        .card:hover img { opacity: 0.8; }
+        
+        .card-overlay { 
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; 
+            background: linear-gradient(transparent, rgba(0,0,0,0.95)); 
+        }
+        .card-title { font-size: 22px; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 8px; }
+        .card-tag { font-size: 10px; font-weight: bold; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+
+        .card-stats { 
+            display: flex; gap: 12px; font-size: 12px; color: #aaa; font-family: sans-serif; margin-top: 5px;
+        }
+        .stat-val { color: white; font-weight: 600; }
+
+        @media (max-width: 600px) {
+            header { height: 50vh; }
+            header h1 { font-size: 28px; }
+            header p { font-size: 16px; }
+            
+            .grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 12px; 
+                padding: 0 12px 40px; 
+            }
+            .card { height: 240px; } 
+            .card-title { font-size: 15px; }
+            .card-tag { font-size: 8px; letter-spacing: 1px; }
+            .card-overlay { padding: 12px; }
+            .card-stats { font-size: 10px; gap: 8px; }
+        }
+
+        footer { background: #000; padding: 50px 20px; border-top: 1px solid #222; text-align: center; }
+        .footer-links { margin: 15px 0; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #888; text-decoration: none; font-size: 13px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+        .copyright { margin-top: 30px; font-size: 11px; color: #444; border-top: 1px solid #111; padding-top: 20px; }
+
+        .wa-btn {
+            position: fixed; bottom: 25px; right: 25px; background: #25d366; width: 55px; height: 55px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5); z-index: 1000; transition: 0.3s;
+        }
+        .wa-btn:hover { transform: rotate(10deg) scale(1.1); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="hero-box">
+        <h1>Empire Vault</h1>
+        <p>Step inside the mind of Francis Opoku</p>
+        <div class="search-box">
+            <input type="text" id="storySearch" placeholder="Search for a mystery...">
+        </div>
+    </div>
+</header>
+
+<div class="section-title">ENJOY YOUR STORY</div>
+
+<div class="grid" id="storyGrid">
+    <div class="card" onclick="location.href='story1.html'">
+        <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&q=80">
+        <div class="card-overlay">
+            <div class="card-tag">Thriller • Free + VIP</div>
+            <div class="card-title">The Secret of <br> Osu Castle</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story1-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story1-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story2.html'">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80">
+        <div class="card-overlay">
+            <div class="card-tag">Romance • Free + VIP</div>
+            <div class="card-title">Midnight in <br> Accra</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story2-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story2-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story3.html'">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80">
+        <div class="card-overlay">
+            <div class="card-tag">Horror • Free + VIP</div>
+            <div class="card-title">The Ghost of <br> Kumasi</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story3-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story3-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story4.html'">
+        <img src="https://images.pexels.com/photos/1024960/pexels-photo-1024960.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1">
+        <div class="card-overlay">
+            <div class="card-tag">Romance • 100% Free</div>
+            <div class="card-title">My Dream <br> Husband</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story4-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story4-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story5.html'">
+        <img src="https://images.pexels.com/photos/935944/pexels-photo-935944.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1">
+        <div class="card-overlay">
+            <div class="card-tag">Mystery • Free + VIP</div>
+            <div class="card-title">Who Is Your <br> Husband?</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story5-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story5-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story6.html'">
+        <img src="https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?auto=format&fit=crop&q=80">
+        <div class="card-overlay">
+            <div class="card-tag">School Mystery • 100% Free</div>
+            <div class="card-title">The Principal's <br> Ledger</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story6-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story6-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story7.html'">
+        <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80">
+        <div class="card-overlay">
+            <div class="card-tag">Horror • 100% Free</div>
+            <div class="card-title">The WhatsApp <br> Ghost</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story7-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story7-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story8.html'">
+        <img src="https://images.pexels.com/photos/1583582/pexels-photo-1583582.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Ancient Tree">
+        <div class="card-overlay">
+            <div class="card-tag">Legend • Free + VIP</div>
+            <div class="card-title">The Debt of <br> a Thousand Years</div>
+            <div class="card-stats">
+                <span>❤️ <span class="stat-val" id="idx-story8-likes">...</span></span>
+                <span>👁️ <span class="stat-val" id="idx-story8-views">...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="location.href='story9.html'">
+    <img src="https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Night Drive">
+    <div class="card-overlay">
+        <div class="card-tag">Thriller • Free + VIP</div>
+        <div class="card-title">The Silent <br> Passenger</div>
+        <div class="card-stats">
+            <span>❤️ <span class="stat-val" id="idx-story9-likes">...</span></span>
+            <span>👁️ <span class="stat-val" id="idx-story9-views">...</span></span>
+        </div>
+    </div>
+</div>
+</div>
+
+<footer>
+    <div class="footer-links">
+        <a href="policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="mailto:akwasipoku521@gmail.com">Contact Us</a>
+    </div>
+    <div class="copyright">
+        DESIGNED & MANAGED BY <b>FRANCIS OPOKU</b> <br>
+        &copy; 2026 Empire Vault. All Rights Reserved.
+    </div>
+</footer>
+
+<a href="https://wa.me/233538335965" class="wa-btn" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30" alt="WhatsApp">
+</a>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyA1vHNW-02fZ0UTjRBOOe82bXmYcKVHaKQ",
+        authDomain: "empire-vault-f673e.firebaseapp.com",
+        projectId: "empire-vault-f673e",
+        storageBucket: "empire-vault-f673e.firebasestorage.app",
+        messagingSenderId: "226164902319",
+        appId: "1:226164902319:web:1800d3cfdf97337545075a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.onload = async function() {
+        try {
+            const querySnapshot = await getDocs(collection(db, "statistics"));
+            querySnapshot.forEach((doc) => {
+                const storyID = doc.id; 
+                const data = doc.data();
+                const likeEl = document.getElementById('idx-' + storyID + '-likes');
+                if (likeEl) likeEl.innerText = data.likes || 0;
+                const viewEl = document.getElementById('idx-' + storyID + '-views');
+                if (viewEl) {
+                    let v = data.views || 0;
+                    viewEl.innerText = v >= 1000 ? (v/1000).toFixed(1) + 'k' : v;
+                }
+            });
+        } catch (e) { console.error("Error loading library stats: ", e); }
+    };
+
+    const searchInput = document.getElementById('storySearch');
+    searchInput.addEventListener('keyup', function() {
+        const term = searchInput.value.toLowerCase();
+        const cards = document.getElementsByClassName('card');
+        Array.from(cards).forEach(function(card) {
+            const title = card.querySelector('.card-title').textContent.toLowerCase();
+            card.style.display = title.includes(term) ? 'block' : 'none';
+        });
+    });
+</script>
+</body>
+</html>
